@@ -1,0 +1,79 @@
+# ==========================
+# Python
+# ==========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================
+# Virtual Environment
+# ==========================
+venv/
+env/
+ENV/
+.venv/
+
+# ==========================
+# Jupyter
+# ==========================
+.ipynb_checkpoints/
+
+# ==========================
+# IDE
+# ==========================
+.vscode/
+.idea/
+
+# ==========================
+# OS Files
+# ==========================
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Environment Variables
+# ==========================
+.env
+
+# ==========================
+# Python Testing
+# ==========================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+
+# ==========================
+# Logs
+# ==========================
+*.log
+
+# ==========================
+# Build Files
+# ==========================
+dist/
+build/
+*.egg-info/
+
+# ==========================
+# Data
+# Keep folder, ignore contents
+# ==========================
+data/raw/*
+data/processed/*
+data/forecasts/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/forecasts/.gitkeep
+
+# ==========================
+# Models
+# ==========================
+models/*
+!models/.gitkeep
+
+# ==========================
+# Reports 
+# ==========================
+reports/*.pdf
