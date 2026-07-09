@@ -7,12 +7,23 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from pmdarima import auto_arima
 from sklearn.preprocessing import MinMaxScaler
 from statsmodels.tsa.statespace.sarimax import SARIMAX
-import tensorflow as tf
-from tensorflow.keras import Sequential
-from tensorflow.keras.layers import Dense, LSTM
+
+try:
+    from pmdarima import auto_arima
+except ImportError:  # pragma: no cover - depends on optional dependency availability
+    auto_arima = None
+
+try:
+    import tensorflow as tf
+    from tensorflow.keras import Sequential
+    from tensorflow.keras.layers import Dense, LSTM
+except ImportError:  # pragma: no cover - depends on optional dependency availability
+    tf = None
+    Sequential = None
+    Dense = None
+    LSTM = None
 
 from src.config import FORECAST_HORIZON_DAYS, LSTM_WINDOW, TRADING_DAYS
 from src.metrics import annualized_return, evaluate_forecast
@@ -38,6 +49,9 @@ def _forecast_metrics(actual: pd.Series, predicted: pd.Series) -> dict[str, floa
 
 def fit_arima_model(train: pd.DataFrame, test: pd.DataFrame) -> dict:
     """Fit SARIMA via auto_arima and forecast the test period."""
+    if auto_arima is None:
+        raise ImportError("pmdarima is required to fit the ARIMA model. Install it from requirements.txt.")
+
     series = train["Close"].astype(float)
     model = auto_arima(
         series,
@@ -85,6 +99,9 @@ def fit_lstm_model(
     batch_size: int = 32,
 ) -> dict:
     """Train an LSTM on scaled TSLA close prices and forecast the test period."""
+    if tf is None or Sequential is None or Dense is None or LSTM is None:
+        raise ImportError("tensorflow is required to fit the LSTM model. Install it from requirements.txt.")
+
     tf.random.set_seed(42)
     np.random.seed(42)
 
